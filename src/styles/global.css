@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+/* =============================================
+   PIXEL DUNGEON SHOP — Design System
+   ============================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+:root {
+  /* Core palette */
+  --px-bg: #1a1c2c;
+  --px-surface: #2d2b55;
+  --px-surface-2: #3a3868;
+  --px-border: #5f5f9e;
+  --px-border-bright: #8080c0;
+
+  /* Accent colors */
+  --px-gold: #ffd700;
+  --px-gold-dim: #b8960c;
+  --px-green: #38b764;
+  --px-red: #e43b44;
+  --px-blue: #5b6ee1;
+  --px-purple: #9b59b6;
+  --px-cyan: #5fcde4;
+
+  /* Text */
+  --px-text: #e8e8f0;
+  --px-muted: #8888aa;
+
+  /* Rarity colors */
+  --rarity-common: #aaaaaa;
+  --rarity-rare: #4fc3f7;
+  --rarity-epic: #ce93d8;
+  --rarity-legendary: #ffd700;
+
+  /* Pixel shadow */
+  --px-shadow: rgba(0, 0, 0, 0.8);
+}
+
+/* =============================================
+   Base Reset
+   ============================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--px-bg);
+  color: var(--px-text);
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 2;
+  min-height: 100vh;
+  /* Pixel-perfect rendering */
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  /* Simulate bolder strokes on single-weight pixel font */
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
+/* Pixel-pattern background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(91, 110, 225, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(155, 89, 182, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =============================================
+   Typography
+   ============================================= */
+
+h1,
+h2,
+h3 {
+  font-family: "Press Start 2P", monospace;
+  line-height: 1.6;
+}
+
+/* =============================================
+   Pixel Box Component
+   ============================================= */
+
+.pixel-box {
+  background-color: var(--px-surface);
+  border: 3px solid var(--px-border);
+  box-shadow:
+    3px 3px 0 0 var(--px-shadow),
+    inset 1px 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset -1px -1px 0 0 rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.pixel-box-bright {
+  background-color: var(--px-surface-2);
+  border: 3px solid var(--px-border-bright);
+  box-shadow:
+    3px 3px 0 0 var(--px-shadow),
+    inset 1px 1px 0 0 rgba(255, 255, 255, 0.15),
+    inset -1px -1px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+/* =============================================
+   Pixel Button
+   ============================================= */
+
+.pixel-btn {
+  font-family: "Press Start 2P", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 3px solid;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition:
+    transform 0.05s,
+    box-shadow 0.05s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none !important;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pixel-btn:disabled:active {
+  transform: none;
+}
+
+.pixel-btn-gold {
+  background-color: var(--px-gold);
+  border-color: #a07800;
+  color: #1a1c2c;
+  box-shadow: 3px 3px 0 0 #a07800;
+}
+.pixel-btn-gold:hover:not(:disabled) {
+  background-color: #ffe44d;
+}
+
+.pixel-btn-primary {
+  background-color: var(--px-blue);
+  border-color: #3a4caf;
+  color: #fff;
+  box-shadow: 3px 3px 0 0 #3a4caf;
+}
+.pixel-btn-primary:hover:not(:disabled) {
+  background-color: #6b7ee8;
+}
+
+.pixel-btn-danger {
+  background-color: var(--px-red);
+  border-color: #a02030;
+  color: #fff;
+  box-shadow: 3px 3px 0 0 #a02030;
+}
+
+.pixel-btn-ghost {
+  background-color: transparent;
+  border-color: var(--px-border);
+  color: var(--px-muted);
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.5);
+}
+.pixel-btn-ghost:hover:not(:disabled) {
+  border-color: var(--px-border-bright);
+  color: var(--px-text);
+}
+
+/* =============================================
+   Item Card
+   ============================================= */
+
+.item-card {
+  background-color: var(--px-surface);
+  border: 3px solid var(--px-border);
+  box-shadow: 4px 4px 0 0 var(--px-shadow);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    border-color 0.08s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.item-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--px-shadow);
+  border-color: var(--px-border-bright);
+}
+
+.item-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+}
+
+/* Rarity badge */
+.rarity-badge {
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border: 2px solid currentColor;
+  display: inline-block;
+  letter-spacing: 0.1em;
+}
+
+.rarity-common {
+  color: var(--rarity-common);
+}
+.rarity-rare {
+  color: var(--rarity-rare);
+}
+.rarity-epic {
+  color: var(--rarity-epic);
+}
+.rarity-legendary {
+  color: var(--rarity-legendary);
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* =============================================
+   HUD / User Info Panel
+   ============================================= */
+
+.hud-panel {
+  background-color: rgba(26, 28, 44, 0.95);
+  border: 3px solid var(--px-border);
+  box-shadow: 0 4px 0 0 var(--px-shadow);
+  backdrop-filter: blur(4px);
+}
+
+/* =============================================
+   Scrollbar (pixel style)
+   ============================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--px-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--px-border);
+  border: 1px solid var(--px-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--px-border-bright);
+}
+
+/* =============================================
+   Blinking cursor animation
+   ============================================= */
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* =============================================
+   Loading spinner (pixel)
+   ============================================= */
+
+@keyframes pixel-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pixel-spinner {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--px-border);
+  border-top-color: var(--px-gold);
+  animation: pixel-spin 0.8s steps(8) infinite;
+}
+
+/* =============================================
+   Toast / notification
+   ============================================= */
+
+.pixel-toast {
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  background-color: var(--px-surface-2);
+  border: 3px solid var(--px-border-bright);
+  box-shadow: 4px 4px 0 0 var(--px-shadow);
+  padding: 12px 16px;
+  color: var(--px-text);
+}

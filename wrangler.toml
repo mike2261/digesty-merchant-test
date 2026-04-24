@@ -1,0 +1,14 @@
+name = "digesty-merchant-test"
+compatibility_date = "2025-09-24"
+compatibility_flags = ["nodejs_compat"]
+main = "dist/server/server.js"
+
+[assets]
+directory = "./dist/client"
+
+[vars]
+DIGESTY_API_URL = "https://worker.digesty.ai"
+DIGESTY_ORIGIN = "https://digesty.vn"
+# MERCHANT_APP_ID is set here as a plain var (non-sensitive)
+MERCHANT_APP_ID = "digesty-merchant-test"
+# Set secrets via: wrangler secret put MERCHANT_APP_SECRET
